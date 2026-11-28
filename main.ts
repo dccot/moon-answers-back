@@ -7,8 +7,17 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const LINE =
-  "For 4,000 years you've wished on me, howled at me, and promised you'll do better tomorrow. Darlings, I can move entire oceans — I cannot make him text back. Drink some water and go to sleep.";
+// The reply, in its three beats: the charges, the comeback, the dismissal.
+const BEATS = [
+  "For 4,000 years you've wished on me, howled at me, and promised you'll do better tomorrow.",
+  'Darlings, I can move entire oceans — I cannot make him text back.',
+  'Drink some water and go to sleep.',
+];
+const LINE = BEATS.join(' ');
+if (LINE.length < 1 || LINE.length > 240) {
+  process.stderr.write(`moon: line is ${LINE.length} characters, outside the 1-240 gate\n`);
+  process.exit(1);
+}
 
 function arg(name: string, fallback: string): string {
   const at = process.argv.indexOf(`--${name}`);
